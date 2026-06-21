@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCI-ECM 去细胞化与免疫细胞教育实验方法学手册</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --blue:#2563eb;
+      --blue2:#dbeafe;
+      --green:#059669;
+      --green2:#d1fae5;
+      --red:#dc2626;
+      --red2:#fee2e2;
+      --amber:#d97706;
+      --amber2:#fef3c7;
+      --purple:#7c3aed;
+      --purple2:#ede9fe;
+      --border:#e5e7eb;
+      --shadow:0 10px 25px rgba(31,41,55,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#eef4ff 0%,var(--bg) 310px);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+      line-height:1.72;
+    }
+    a{color:var(--blue);text-decoration:none;}
+    .layout{display:grid;grid-template-columns:285px 1fr;min-height:100vh;}
+    aside{
+      position:sticky;top:0;align-self:start;height:100vh;overflow:auto;
+      background:rgba(255,255,255,.84);backdrop-filter:blur(10px);
+      border-right:1px solid var(--border);padding:22px 18px;
+    }
+    aside h2{font-size:18px;line-height:1.3;margin:0 0 14px;color:#111827;}
+    aside .small{font-size:12px;color:var(--muted);margin-bottom:18px;}
+    nav a{display:block;padding:9px 10px;border-radius:10px;color:#374151;font-size:14px;margin:2px 0;}
+    nav a:hover{background:var(--blue2);color:#1d4ed8;}
+    main{padding:34px 44px 80px;max-width:1260px;}
+    .hero{
+      background:rgba(255,255,255,.88);border:1px solid var(--border);border-radius:28px;
+      padding:34px 36px;box-shadow:var(--shadow);margin-bottom:24px;
+    }
+    .hero h1{font-size:34px;line-height:1.25;margin:0 0 10px;color:#0f172a;}
+    .subtitle{font-size:17px;color:#4b5563;margin:0 0 18px;}
+    .doi{
+      background:#eef2ff;border:1px solid #c7d2fe;border-left:5px solid #4f46e5;
+      padding:14px 16px;border-radius:14px;margin-top:18px;color:#1e1b4b;
+    }
+    .doi b{color:#111827;}
+    .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;}
+    .badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.2px;}
+    .b-blue{background:var(--blue2);color:#1d4ed8;}
+    .b-green{background:var(--green2);color:#047857;}
+    .b-red{background:var(--red2);color:#b91c1c;}
+    .b-amber{background:var(--amber2);color:#92400e;}
+    .b-purple{background:var(--purple2);color:#6d28d9;}
+    section{margin:28px 0;}
+    .card{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:24px 26px;margin:18px 0;box-shadow:0 8px 18px rgba(31,41,55,.045);
+    }
+    h2{font-size:25px;margin:0 0 14px;color:#111827;line-height:1.3;border-bottom:1px solid var(--border);padding-bottom:10px;}
+    h3{font-size:20px;margin:24px 0 10px;color:#111827;}
+    h4{font-size:16px;margin:18px 0 8px;color:#111827;}
+    p{margin:8px 0;}
+    .grid{display:grid;gap:16px;}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .mini{
+      border:1px solid var(--border);border-radius:15px;padding:15px 16px;background:#fbfdff;
+    }
+    .mini h4{margin-top:0;display:flex;align-items:center;gap:8px;}
+    ul,ol{padding-left:22px;margin:8px 0;}
+    li{margin:5px 0;}
+    table{width:100%;border-collapse:collapse;margin:14px 0;border-radius:14px;overflow:hidden;font-size:14px;}
+    th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+    th{background:#f3f4f6;color:#111827;font-weight:700;}
+    tr:nth-child(even) td{background:#fafafa;}
+    .callout{border-radius:15px;padding:14px 16px;margin:14px 0;border:1px solid;}
+    .info{background:var(--blue2);border-color:#93c5fd;color:#1e3a8a;}
+    .success{background:var(--green2);border-color:#6ee7b7;color:#064e3b;}
+    .warn{background:var(--amber2);border-color:#fcd34d;color:#78350f;}
+    .danger{background:var(--red2);border-color:#fecaca;color:#7f1d1d;}
+    .source{font-size:13px;color:#4b5563;background:#f9fafb;border:1px dashed #cbd5e1;border-radius:12px;padding:10px 12px;margin:10px 0;}
+    .step{display:grid;grid-template-columns:88px 1fr;gap:12px;border-left:3px solid #bfdbfe;padding:8px 0 8px 14px;margin:8px 0;}
+    .step .day{font-weight:800;color:#1d4ed8;}
+    details{border:1px solid var(--border);border-radius:15px;background:#fff;margin:12px 0;overflow:hidden;}
+    summary{cursor:pointer;padding:13px 16px;font-weight:800;background:#f8fafc;}
+    details .inside{padding:14px 18px;}
+    .checklist label{display:block;margin:7px 0;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:#fbfbfb;}
+    input[type="checkbox"]{transform:scale(1.15);margin-right:9px;}
+    .priority{display:flex;gap:10px;align-items:center;margin:8px 0;}
+    .pill{padding:4px 8px;border-radius:8px;font-size:12px;font-weight:800;min-width:68px;text-align:center;}
+    .p1{background:#fee2e2;color:#991b1b;}.p2{background:#ffedd5;color:#9a3412;}.p3{background:#dbeafe;color:#1e40af;}.p4{background:#dcfce7;color:#166534;}.p5{background:#f3e8ff;color:#6b21a8;}
+    .footer{font-size:13px;color:var(--muted);padding:24px 0;border-top:1px solid var(--border);margin-top:40px;}
+    code{background:#f3f4f6;padding:2px 6px;border-radius:6px;color:#111827;}
+    .print-btn{position:fixed;right:22px;bottom:22px;background:#111827;color:white;border:none;padding:11px 14px;border-radius:999px;box-shadow:var(--shadow);cursor:pointer;font-weight:700;}
+    @media (max-width: 980px){.layout{grid-template-columns:1fr;}aside{position:relative;height:auto;}main{padding:22px 18px}.grid-2,.grid-3{grid-template-columns:1fr}.hero h1{font-size:26px}.print-btn{display:none}}
+    @media print{aside,.print-btn{display:none}.layout{display:block}main{padding:0}.card,.hero{box-shadow:none;break-inside:avoid}body{background:#fff}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <h2>SCI-ECM 方法学手册</h2>
+    <div class="small">组织去细胞化 · ECM 表征 · 免疫细胞教育 · CDM 机制模型</div>
+    <nav>
+      <a href="#overview">0. 总览路线图</a>
+      <a href="#decell">1. 组织去细胞化</a>
+      <a href="#proteomics">2. ECM 蛋白组</a>
+      <a href="#culture">3. 去细胞 ECM 上培养巨噬细胞</a>
+      <a href="#ihc">4. ECM IHC 染色评分</a>
+      <a href="#sem">5. ECM 纤维直径与排列</a>
+      <a href="#masson">6. Masson + TWOMBLI</a>
+      <a href="#cdm">7. Cell-derived matrices</a>
+      <a href="#materials">8. 总材料清单</a>
+      <a href="#timeline">9. 推荐实验时间线</a>
+      <a href="#risk">10. 风险提醒板</a>
+      <a href="#priority">11. 优先级路线</a>
+      <a href="#refs">参考文献</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h1>SCI-ECM 去细胞化与免疫细胞教育实验方法学手册</h1>
+      <p class="subtitle">基于肿瘤 ECM 教育巨噬细胞研究范式，转化整理为脊髓损伤（SCI）课题可执行的实验准备清单、步骤框架和质控标准。</p>
+      <div class="badge-row">
+        <span class="badge b-red">最高优先：去细胞 ECM + 质控</span>
+        <span class="badge b-green">核心验证：ECM-educated myeloid cells</span>
+        <span class="badge b-blue">结构分析：IHC / Masson / SEM</span>
+        <span class="badge b-purple">机制拆解：CDM</span>
+        <span class="badge b-amber">后期升级：ECM proteomics</span>
+      </div>
+      <div class="doi">
+        <b>方法学参考来源：</b><br/>
+        Puttock EH, Tyler EJ, et al. <i>Extracellular matrix educates an immunoregulatory tumor macrophage phenotype found in ovarian cancer metastasis.</i> <b>Nature Communications</b>. 2023;14:2514. DOI: <b>10.1038/s41467-023-38093-5</b>。<br/>
+        本手册将其中的组织去细胞化、ECM 蛋白组、去细胞 ECM 上培养巨噬细胞、ECM IHC 评分、ECM 纤维结构定量、Masson/TWOMBLI 和 cell-derived matrix 方法，结合 SCI 课题进行适配整理。
+      </div>
+    </div>
+
+    <section id="overview" class="card">
+      <h2>0. 总览路线图</h2>
+      <p>这套实验的核心不是单纯“染 ECM”，而是把 ECM 变成一个经过质控的、可用于免疫细胞培养和因果验证的实验平台。</p>
+      <table>
+        <tr><th>阶段</th><th>核心问题</th><th>推荐输出</th><th>优先级</th></tr>
+        <tr><td>SCI 样本获取</td><td>取哪个部位、哪个时间点、是否区分 young/aged？</td><td>标准化 lesion segment / meningeal scar / lesion border 样本</td><td><span class="pill p1">最高</span></td></tr>
+        <tr><td>组织去细胞化</td><td>细胞去掉了吗？ECM 还在吗？</td><td>decellularized SCI ECM scaffold</td><td><span class="pill p1">最高</span></td></tr>
+        <tr><td>ECM 质控</td><td>能否排除细胞残留、DAMPs、试剂残留？</td><td>DAPI/DNA/H&E + ECM IF</td><td><span class="pill p1">最高</span></td></tr>
+        <tr><td>ECM 定量与结构分析</td><td>不同组 ECM 是否真的不同？</td><td>ECM score、Masson/TWOMBLI、SEM</td><td><span class="pill p2">高</span></td></tr>
+        <tr><td>ECM 上培养免疫细胞</td><td>SCI ECM 是否直接教育 myeloid cells？</td><td>qPCR、流式、RNA-seq/scRNA-seq</td><td><span class="pill p1">最高</span></td></tr>
+        <tr><td>CDM 模型</td><td>某类细胞产生的 ECM 是否足以驱动免疫表型？</td><td>fibroblast-derived matrix + 免疫细胞 readout</td><td><span class="pill p3">中后期</span></td></tr>
+        <tr><td>ECM 蛋白组</td><td>完整定义 SCI ECM composition</td><td>matrisome profile / ECM signature</td><td><span class="pill p4">后期</span></td></tr>
+      </table>
+      <div class="success callout"><b>建议第一轮最小可行实验：</b> Sham ECM vs SCI 7d/14d ECM → 去细胞质控 → BMDM 接种 24/72 h → qPCR 检测 Il1b、Tnf、Il6、Spp1、Trem2、Mmp9、Ripk3、Mlkl。</div>
+    </section>
+
+    <section id="decell" class="card">
+      <h2>1. 组织去细胞化：最核心的方法</h2>
+      <div class="source">参考来源：Nature Communications 2023, DOI: 10.1038/s41467-023-38093-5；本模块为 SCI 组织适配版。</div>
+      <p><b>目的：</b>建立“去掉细胞、保留 ECM 成分和空间结构”的 SCI ECM 支架，为后续免疫细胞接种实验提供因果验证平台。</p>
+      <div class="grid grid-2">
+        <div class="mini">
+          <h4>需要准备的样本</h4>
+          <ul>
+            <li>Sham spinal cord，解剖区域与 SCI 组匹配。</li>
+            <li>SCI 7d spinal cord：急性炎症 + 早期 ECM 重塑。</li>
+            <li>SCI 14d spinal cord：纤维瘢痕和 ECM 沉积更明显。</li>
+            <li>Young SCI vs Aged SCI：老年 SCI 主线建议优先。</li>
+            <li>可选分区：lesion core、lesion border、meningeal fibrotic scar、adjacent parenchyma。</li>
+          </ul>
+          <div class="warn callout"><b>样本量提醒：</b>脊髓组织小，去细胞培养和蛋白组可能需要多只动物 pool。初筛建议先取 4–6 mm 损伤节段，不要一开始分区过细。</div>
+        </div>
+        <div class="mini">
+          <h4>需要准备的器械</h4>
+          <ul>
+            <li>解剖显微镜、显微剪、显微镊、冰盒。</li>
+            <li>4°C 摇床或旋转混匀器。</li>
+            <li>37°C 水浴/恒温摇床。</li>
+            <li>生物安全柜、CO₂ 培养箱。</li>
+            <li>Vibratome 或 tissue chopper；没有时可先用手工小段摸索。</li>
+            <li>冷冻切片机/石蜡切片平台。</li>
+            <li>Nanodrop 或 Qubit。</li>
+            <li>荧光显微镜/全片扫描仪。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>1.1 试剂准备</h3>
+      <table>
+        <tr><th>类别</th><th>材料/试剂</th><th>用途</th><th>SCI 适配建议</th></tr>
+        <tr><td>低渗裂解</td><td>10 mM Tris、5 mM EDTA、0.1 mM PMSF，pH 8</td><td>细胞裂解、保护蛋白</td><td>可先试 2 h 与 4 h；观察组织是否碎裂。</td></tr>
+        <tr><td>脱脂</td><td>100% acetone</td><td>去脂质、处理髓鞘/膜脂</td><td>CNS 髓鞘多，建议试 6 h、12 h、16 h 梯度。</td></tr>
+        <tr><td>去膜/去细胞</td><td>Sodium deoxycholate</td><td>去除细胞膜和细胞残留</td><td>最需要优化；不要一开始用过强条件，可做浓度梯度。</td></tr>
+        <tr><td>核酸降解</td><td>50 mM Tris、1 mM MgCl₂、0.1% BSA、Benzonase 40 U/mL，pH 8</td><td>降解 DNA/RNA</td><td>可参考原文 37°C 20 h。</td></tr>
+        <tr><td>清洗</td><td>PBS + 1% Penicillin/Streptomycin</td><td>去除残留试剂，降低污染</td><td>终末洗涤 24–48 h，多次换液；免疫细胞培养前尤其重要。</td></tr>
+      </table>
+
+      <h3>1.2 推荐步骤</h3>
+      <ol>
+        <li><b>标准化取材：</b>取损伤中心上下各 2–3 mm，或固定 lesion core/meningeal scar 区域；记录动物编号、年龄、时间点、取材长度。</li>
+        <li><b>厚片制备：</b>尽量用 vibratome 切 300–500 μm 厚片；没有时先用 1–2 mm 小段摸索。</li>
+        <li><b>低渗裂解：</b>室温低渗 buffer 2–4 h，轻柔摇晃。</li>
+        <li><b>丙酮脱脂：</b>4°C 100% acetone 6–16 h；SCI 样本建议先做时间梯度。</li>
+        <li><b>脱氧胆酸钠处理：</b>4°C 处理约 4 h；设置温和/中等/较强条件比较。</li>
+        <li><b>Benzonase 降核酸：</b>37°C 约 20 h。</li>
+        <li><b>充分洗涤：</b>PBS + 1% P/S，4°C 24–48 h，多次换液。</li>
+        <li><b>分流样本：</b>一部分做 DAPI/DNA/H&E/ECM IF 质控；一部分无菌保存用于细胞培养。</li>
+      </ol>
+
+      <h3>1.3 成功标准</h3>
+      <div class="grid grid-3">
+        <div class="success callout"><b>去细胞成功：</b>DAPI/H&E 细胞核明显减少；DNA 含量显著下降。</div>
+        <div class="success callout"><b>ECM 保留：</b>COL1A1、FN1、VCAN/CSPG、Laminin 至少部分保留。</div>
+        <div class="success callout"><b>可培养：</b>BMDM/microglia 接种 24–72 h 后能贴附并存活。</div>
+      </div>
+
+      <h3>1.4 常见问题</h3>
+      <ul>
+        <li><b>去细胞过强：</b>ECM 被洗掉，尤其是 CSPG、HA、laminin。</li>
+        <li><b>去细胞过弱：</b>残留细胞、髓鞘碎片、DAMPs，后续免疫细胞假阳性激活。</li>
+        <li><b>组织支架碎裂：</b>脊髓组织软，需优化切片厚度、摇晃强度和 detergent 条件。</li>
+        <li><b>detergent 残留：</b>导致免疫细胞死亡或异常激活，终末洗涤必须充分。</li>
+      </ul>
+    </section>
+
+    <section id="proteomics" class="card">
+      <h2>2. ECM 蛋白组：定义 ECM composition</h2>
+      <div class="source">参考来源：Nature Communications 2023, DOI: 10.1038/s41467-023-38093-5；原文使用去细胞化组织切片、8 M urea、Lys-C/trypsin 和 LC-MS/MS 分析 ECM 组成。</div>
+      <p><b>目的：</b>回答不同 SCI 条件下 ECM 的组成差异，形成 SCI fibrotic ECM signature、aged-SCI ECM signature 或 CSPG-rich ECM signature。</p>
+
+      <div class="warn callout"><b>建议定位：</b>ECM 蛋白组很漂亮，但不建议作为第一步。先跑通“去细胞 ECM + 免疫细胞教育表型”，现象成立后再做蛋白组升级。</div>
+
+      <div class="grid grid-2">
+        <div class="mini">
+          <h4>推荐样本设计</h4>
+          <ul>
+            <li>Young SCI 7d ECM vs Aged SCI 7d ECM。</li>
+            <li>Young SCI 14d ECM vs Aged SCI 14d ECM。</li>
+            <li>Sham ECM 作为基础对照。</li>
+            <li>可选：lesion core ECM vs meningeal fibrotic ECM。</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>样本量策略</h4>
+          <ul>
+            <li>原文约 40–50 mg 组织用于 ECM proteomics。</li>
+            <li>小鼠 SCI 单只组织量远不足，通常需要 5–10 只/biological replicate pool。</li>
+            <li>每组至少 3 个 biological replicates，动物量需要提前估算。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>2.1 需要准备的试剂与材料</h3>
+      <table>
+        <tr><th>类别</th><th>材料</th><th>用途</th></tr>
+        <tr><td>蛋白提取</td><td>8 M urea、Tris buffer、protease inhibitor</td><td>溶解 ECM-rich 去细胞组织。</td></tr>
+        <tr><td>还原/烷基化</td><td>DTT/TCEP、IAA/CAA</td><td>打开二硫键并稳定肽段。</td></tr>
+        <tr><td>蛋白消化</td><td>Lys-C、Trypsin</td><td>ECM 蛋白消化为肽段。</td></tr>
+        <tr><td>脱盐</td><td>C18 column / StageTip</td><td>LC-MS 前样本清理。</td></tr>
+        <tr><td>质谱级溶剂</td><td>LC-MS grade water、acetonitrile、formic acid</td><td>LC-MS/MS 分析。</td></tr>
+        <tr><td>耗材</td><td>低吸附 EP 管、冷冻切片管、干冰</td><td>减少蛋白损失。</td></tr>
+      </table>
+
+      <h3>2.2 需要的平台</h3>
+      <ul>
+        <li>冷冻切片机：制备固定厚度样本。</li>
+        <li>组织研磨/超声破碎设备。</li>
+        <li>SpeedVac 真空浓缩仪。</li>
+        <li>BCA 或其他蛋白定量系统。</li>
+        <li>nanoLC / UPLC + Orbitrap 或同等级质谱。</li>
+        <li>分析软件：MASCOT、MaxQuant、Proteome Discoverer、R/Python。</li>
+        <li>Matrisome 注释数据库：用于区分 collagens、glycoproteins、proteoglycans、ECM regulators 等。</li>
+      </ul>
+
+      <h3>2.3 预期输出</h3>
+      <ul>
+        <li>PCA/层次聚类：不同 SCI ECM 是否分开。</li>
+        <li>差异 ECM 蛋白：如 COL1A1、FN1、VCAN、TNC、POSTN、LOX、THBS2、LAMININ 等。</li>
+        <li>matrisome category composition：collagens、proteoglycans、glycoproteins、ECM regulators。</li>
+        <li>ECM signature score：fibrotic ECM、CSPG-rich ECM、aged injury ECM。</li>
+        <li>与免疫状态相关性：ECM signature vs SPP1⁺/TREM2⁺/necroptosis-associated myeloid cells。</li>
+      </ul>
+
+      <div class="danger callout"><b>核心风险：</b>样本量不足、ECM 蛋白难溶、髓鞘/血红蛋白/白蛋白等高丰度污染、不同区域混杂。建议先用 IF/WB/qPCR 验证方向，再投入质谱。</div>
+    </section>
+
+    <section id="culture" class="card">
+      <h2>3. 去细胞 ECM 上培养巨噬细胞</h2>
+      <div class="source">参考来源：Nature Communications 2023, DOI: 10.1038/s41467-023-38093-5；原文将单核细胞点种到去细胞 ECM 上，贴附 2 h 后补液，培养 14 天。</div>
+      <p><b>目的：</b>验证同样来源的免疫细胞放到不同 SCI ECM 上，是否被直接教育成不同 myeloid 状态。</p>
+
+      <h3>3.1 输入细胞选择</h3>
+      <table>
+        <tr><th>细胞类型</th><th>优点</th><th>缺点</th><th>推荐用途</th></tr>
+        <tr><td>BMDM</td><td>数量足、稳定、可重复</td><td>不是 CNS resident cell</td><td>第一轮初筛最推荐。</td></tr>
+        <tr><td>骨髓单核细胞</td><td>更接近原文 monocyte → macrophage 逻辑</td><td>分选复杂、培养更久</td><td>中期验证。</td></tr>
+        <tr><td>原代 microglia</td><td>最贴近 SCI 中枢免疫环境</td><td>数量少、体外漂移、技术难</td><td>后期强验证。</td></tr>
+        <tr><td>BV2</td><td>便宜、快速、易操作</td><td>发表说服力有限</td><td>仅用于条件初筛。</td></tr>
+      </table>
+
+      <h3>3.2 需要准备</h3>
+      <div class="grid grid-3">
+        <div class="mini">
+          <h4>ECM 样本</h4>
+          <ul>
+            <li>Sham decellularized ECM</li>
+            <li>Young SCI decellularized ECM</li>
+            <li>Aged SCI decellularized ECM</li>
+            <li>可选：SCI 7d vs SCI 14d ECM</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>培养材料</h4>
+          <ul>
+            <li>96 孔板/48 孔板/低吸附板</li>
+            <li>DMEM 或 RPMI</li>
+            <li>FBS 或 mouse serum</li>
+            <li>M-CSF 或 L929 条件培养基</li>
+            <li>PBS、P/S</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>回收与检测</h4>
+          <ul>
+            <li>enzyme-free dissociation buffer</li>
+            <li>EDTA、Accutase 可比较</li>
+            <li>Live/Dead dye</li>
+            <li>TRIzol/RNeasy Micro Kit</li>
+            <li>流式抗体 panel</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3.3 推荐步骤</h3>
+      <ol>
+        <li><b>ECM 预平衡：</b>去细胞 ECM 在无血清 DMEM/RPMI + 1% P/S 中 4°C 过夜。</li>
+        <li><b>放置 ECM：</b>将 ECM 支架放入 96 孔或 48 孔板，去除多余液体。</li>
+        <li><b>低体积点种：</b>25–50 μL 高浓度细胞悬液点在 ECM 中心，建议 1–2 × 10⁵ cells/孔作为起点。</li>
+        <li><b>贴附：</b>37°C 静置 1–2 h，避免移动孔板。</li>
+        <li><b>补液：</b>轻柔加入 150–300 μL 培养基，不要直接冲击 ECM。</li>
+        <li><b>时间梯度：</b>24 h、72 h、7 d；如果从单核细胞分化可考虑 14 d。</li>
+        <li><b>取样：</b>一部分做 Live/Dead，一部分取 RNA/qPCR，一部分回收流式。</li>
+      </ol>
+
+      <h3>3.4 推荐 readout</h3>
+      <table>
+        <tr><th>方向</th><th>推荐指标</th><th>解释</th></tr>
+        <tr><td>炎症</td><td>Il1b、Tnf、Il6、Nfkbia、Ccl2、Cxcl10</td><td>是否诱导炎症型 myeloid 程序。</td></tr>
+        <tr><td>SPP1/TREM2-like</td><td>Spp1、Trem2、Apoe、Lgals3、Cd9、Cd63</td><td>是否诱导损伤相关/组织重塑型 myeloid 状态。</td></tr>
+        <tr><td>ECM remodeling</td><td>Mmp9、Mmp12、Mmp14、Timp1、Lox</td><td>是否获得 ECM 重塑能力。</td></tr>
+        <tr><td>坏死性炎症</td><td>Ripk3、Mlkl、Ripk1、Nlrp3、Casp8</td><td>是否与 necroptosis-associated microglia/macrophage 主线衔接。</td></tr>
+        <tr><td>流式表型</td><td>CD45、CD11b、F4/80、CD68、CD86、MHC-II、CD206、TREM2</td><td>表面 phenotype 验证。</td></tr>
+      </table>
+
+      <h3>3.5 必须设置的对照</h3>
+      <ul>
+        <li>Plastic-only：没有 ECM 的培养基底。</li>
+        <li>Sham ECM：正常 ECM 对照。</li>
+        <li>SCI ECM：损伤 ECM。</li>
+        <li>Young SCI ECM vs Aged SCI ECM：老年主线。</li>
+        <li>最后洗液单独刺激细胞：排除可溶性残留物。</li>
+        <li>Heat-treated / enzyme-treated ECM 可作为探索性机制对照。</li>
+      </ul>
+
+      <div class="danger callout"><b>最容易翻车：</b>ECM 漂浮、细胞贴不上、细胞取不下来、酶消化改变 marker、残留 DAMPs 造成假阳性。建议第一轮只做 BMDM + qPCR，不急着上 scRNA-seq。</div>
+    </section>
+
+    <section id="ihc" class="card">
+      <h2>4. ECM IHC 染色评分</h2>
+      <div class="source">参考来源：Nature Communications 2023, DOI: 10.1038/s41467-023-38093-5；原文使用阳性面积 × 强度权重 / 组织面积的 ECM staining score。</div>
+      <p><b>目的：</b>定量 SCI 组织中 ECM 成分的沉积、空间分布，以及去细胞前后 ECM 是否保留。</p>
+
+      <h3>4.1 样本准备</h3>
+      <ul>
+        <li>Native tissue：未去细胞 SCI 组织，用于看真实 ECM 沉积。</li>
+        <li>Decellularized tissue：去细胞 ECM，用于证明 ECM 保留。</li>
+        <li>建议 paired samples：同一动物或相邻节段分别用于 native 与 decellularized 比较。</li>
+      </ul>
+
+      <h3>4.2 推荐 ECM marker</h3>
+      <table>
+        <tr><th>类别</th><th>Marker</th><th>用途</th></tr>
+        <tr><td>纤维化 ECM</td><td>COL1A1、COL3A1、FN1、POSTN、THBS2、CTHRC1、LOX、TNC</td><td>评估纤维瘢痕/老年 ECM 重塑。</td></tr>
+        <tr><td>CNS 抑制性 ECM</td><td>VCAN、ACAN、BCAN、NCAN、pan-CSPG、CS-56、HA-binding protein</td><td>评估 CSPG/HA-rich 抑制性 ECM。</td></tr>
+        <tr><td>基底膜/血管 ECM</td><td>Laminin、Collagen IV、Nidogen、Perlecan/HSPG2、Agrin</td><td>评估血管/基底膜相关 ECM。</td></tr>
+        <tr><td>免疫调控相关 ECM</td><td>SPP1/OPN、LGALS3、FN1、VCAN、TNC</td><td>与 myeloid 免疫状态关联。</td></tr>
+      </table>
+
+      <h3>4.3 ROI 设计</h3>
+      <div class="info callout"><b>必须标准化 ROI：</b>SCI 切片损伤大小和位置差异很大。建议固定 lesion core、lesion border、meningeal scar、adjacent parenchyma、sham matched region。</div>
+      <ul>
+        <li><b>Lesion core：</b>损伤中心坏死/空洞/瘢痕区域。</li>
+        <li><b>Lesion border：</b>损伤边界，胶质瘢痕与纤维瘢痕交界。</li>
+        <li><b>Meningeal scar：</b>脊膜/损伤表面纤维化 ECM。</li>
+        <li><b>Adjacent parenchyma：</b>邻近保留实质。</li>
+        <li><b>Sham matched region：</b>与损伤区域解剖位置匹配的 sham ROI。</li>
+      </ul>
+
+      <h3>4.4 评分方式</h3>
+      <div class="success callout"><b>推荐 ECM score：</b>ECM score = (低强度阳性面积 × 1 + 中强度阳性面积 × 2 + 高强度阳性面积 × 3) / ROI 总面积 × 100。</div>
+      <p>如果使用荧光图像，也建议同时输出：positive area fraction、mean fluorescence intensity、integrated density、weighted ECM score、distance-to-lesion profile。</p>
+
+      <h3>4.5 注意事项</h3>
+      <ul>
+        <li>所有组尽量同批染色、同一曝光、同一阈值策略。</li>
+        <li>去细胞处理可能暴露或破坏抗原表位，去细胞前后 staining change 不一定等同于真实含量变化。</li>
+        <li>Masson 不能替代 FN1/VCAN/CSPG/Laminin 等特异 ECM IF。</li>
+      </ul>
+    </section>
+
+    <section id="sem" class="card">
+      <h2>5. ECM 纤维直径和排列定量</h2>
+      <div class="source">参考来源：Nature Communications 2023, DOI: 10.1038/s41467-023-38093-5；原文在 SEM 图像上用 ImageJ 量化纤维直径、方向角和 alignment index。</div>
+      <p><b>目的：</b>评估去细胞过程是否保留 ECM architecture，以及不同 SCI ECM 是否具有不同纤维结构。</p>
+
+      <h3>5.1 适合分析的区域</h3>
+      <table>
+        <tr><th>区域</th><th>适合程度</th><th>原因</th></tr>
+        <tr><td>Meningeal fibrotic scar</td><td>非常适合</td><td>胶原/FN1 纤维明显，最接近肿瘤 ECM 结构分析。</td></tr>
+        <tr><td>Lesion border</td><td>适合</td><td>纤维瘢痕和胶质瘢痕交界，ECM remodeling 明显。</td></tr>
+        <tr><td>血管周围 ECM</td><td>可选</td><td>basement membrane 与 perivascular fibrosis 相关。</td></tr>
+        <tr><td>普通脊髓实质</td><td>不太适合</td><td>CNS ECM 不一定呈典型纤维结构，SEM 解释力有限。</td></tr>
+      </table>
+
+      <h3>5.2 需要准备</h3>
+      <ul>
+        <li>样本：native SCI tissue、decellularized SCI ECM、young/aged SCI ECM。</li>
+        <li>固定液：通常 2.5% glutaraldehyde，具体按电镜平台要求。</li>
+        <li>梯度乙醇脱水：30%、50%、70%、80%、90%、100%。</li>
+        <li>临界点干燥或 HMDS 替代方案。</li>
+        <li>SEM 样品台、导电胶、喷金/喷铂。</li>
+        <li>软件：ImageJ/Fiji、OrientationJ、TWOMBLI 或其他纤维分析插件。</li>
+      </ul>
+
+      <h3>5.3 分析指标</h3>
+      <ul>
+        <li>fiber diameter：纤维直径。</li>
+        <li>fiber orientation angle：纤维方向角。</li>
+        <li>alignment index：纤维排列一致性，越接近 1 越整齐。</li>
+        <li>fiber density：纤维密度。</li>
+        <li>pore size：孔隙大小，图像质量允许时分析。</li>
+        <li>branch point / network complexity：网络复杂度。</li>
+      </ul>
+      <div class="warn callout"><b>建议定量规则：</b>每个样本至少 3–5 个随机视野；每个视野至少 30 根纤维；同一倍率、同一区域、盲法分析。</div>
+
+      <h3>5.4 风险点</h3>
+      <ul>
+        <li>样本脱水和干燥会引入结构伪影，所有组必须同批处理。</li>
+        <li>SEM 更适合纤维型 ECM，不代表 CSPG/HA-rich CNS ECM 的全部结构。</li>
+        <li>如果脊髓实质纤维不清楚，不要强行解释，优先分析脊膜/瘢痕区。</li>
+      </ul>
+    </section>
+
+    <section id="masson" class="card">
+      <h2>6. Masson + TWOMBLI 分析胶原 ECM pattern</h2>
+      <div class="source">参考来源：Nature Communications 2023, DOI: 10.1038/s41467-023-38093-5；原文使用 Masson’s trichrome stain 和 TWOMBLI 分析 collagen ECM patterns。</div>
+      <p><b>目的：</b>以较低成本评估胶原沉积、纤维排列和 ECM pattern，适合作为 SEM 之前的基础结构分析。</p>
+
+      <div class="grid grid-2">
+        <div class="mini">
+          <h4>适合回答的问题</h4>
+          <ul>
+            <li>老年 SCI 是否胶原沉积更多？</li>
+            <li>脊膜纤维化区是否形成更厚胶原瘢痕？</li>
+            <li>去细胞前后胶原结构是否保留？</li>
+            <li>lesion border 的胶原排列是否更规则/致密？</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>不适合单独回答的问题</h4>
+          <ul>
+            <li>CSPG/HA-rich ECM 是否变化。</li>
+            <li>FN1/VCAN/TNC 的具体空间分布。</li>
+            <li>ECM 对免疫细胞的因果作用。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>6.1 需要准备</h3>
+      <table>
+        <tr><th>类别</th><th>材料/设备</th></tr>
+        <tr><td>样本</td><td>SCI 7d/14d/28d、young vs aged、native vs decellularized paired sections。</td></tr>
+        <tr><td>染色</td><td>Masson 三色染色试剂盒；可选 Picrosirius red。</td></tr>
+        <tr><td>成像</td><td>明场全片扫描仪；Sirius red 建议偏振光显微镜。</td></tr>
+        <tr><td>分析</td><td>ImageJ/Fiji、TWOMBLI macro、QuPath。</td></tr>
+      </table>
+
+      <h3>6.2 推荐输出</h3>
+      <ul>
+        <li>collagen-positive area fraction。</li>
+        <li>collagen intensity。</li>
+        <li>fiber alignment / coherency。</li>
+        <li>meningeal scar collagen area。</li>
+        <li>lesion border collagen thickness。</li>
+        <li>distance from lesion center 的胶原分布曲线。</li>
+      </ul>
+
+      <div class="danger callout"><b>注意：</b>TWOMBLI 对阈值和图像质量敏感。所有样本尽量同批染色、同一扫描条件、同一阈值策略。</div>
+    </section>
+
+    <section id="cdm" class="card">
+      <h2>7. Cell-derived matrices：体外细胞来源 ECM</h2>
+      <div class="source">参考来源：Nature Communications 2023, DOI: 10.1038/s41467-023-38093-5；原文使用 AA2P 促进细胞沉积 ECM，再用 NH4OH + Triton X-100 和 DNase I 去细胞获得 CDM。</div>
+      <p><b>目的：</b>用更可控的体外系统证明“某类细胞产生的 ECM 是否足以教育免疫细胞”，并用于机制拆解。</p>
+
+      <h3>7.1 推荐细胞来源</h3>
+      <table>
+        <tr><th>细胞来源</th><th>价值</th><th>建议</th></tr>
+        <tr><td>脊膜/瘢痕成纤维细胞</td><td>最贴近 SCI 纤维化 ECM 主线</td><td>优先建立。</td></tr>
+        <tr><td>Young vs aged fibroblast</td><td>直接服务老年 SCI 课题</td><td>强推荐。</td></tr>
+        <tr><td>Sham vs SCI fibroblast</td><td>比较损伤诱导 ECM 差异</td><td>强推荐。</td></tr>
+        <tr><td>TGF-β/IL-1β/TNF 处理 fibroblast</td><td>构建炎症/纤维化 ECM 模型</td><td>机制实验可用。</td></tr>
+        <tr><td>Astrocyte-derived matrix</td><td>代表 glial scar ECM</td><td>后续拓展。</td></tr>
+        <tr><td>NIH/3T3</td><td>容易培养</td><td>只能初筛，疾病相关性弱。</td></tr>
+      </table>
+
+      <h3>7.2 需要准备的试剂</h3>
+      <ul>
+        <li>DMEM、FBS、P/S。</li>
+        <li>L-ascorbic acid 2-phosphate，原文 50 μg/mL，用于促进 ECM 沉积。</li>
+        <li>NH4OH。</li>
+        <li>Triton X-100。</li>
+        <li>DNase I + MgCl₂。</li>
+        <li>PBS + 1% P/S。</li>
+        <li>ECM IF 抗体：FN1、COL1A1、COL3A1、VCAN、TNC、LAMININ。</li>
+        <li>DAPI、DNA 定量试剂。</li>
+      </ul>
+
+      <h3>7.3 推荐步骤</h3>
+      <ol>
+        <li><b>细胞铺板：</b>原代 fibroblast 铺至 70–90% 密度。</li>
+        <li><b>促进 ECM 沉积：</b>加入 AA2P，培养 7、10、14 天做时间梯度；每 2–3 天换液。</li>
+        <li><b>去除培养基：</b>PBS 轻柔清洗，避免破坏 ECM。</li>
+        <li><b>去细胞：</b>37°C 预热 NH4OH + 0.5% Triton X-100 处理约 20 min，显微镜下确认细胞裂解。</li>
+        <li><b>洗去细胞体：</b>PBS 多次清洗。</li>
+        <li><b>降解 DNA：</b>DNase I 10 μg/mL，37°C 约 2 h。</li>
+        <li><b>充分洗涤：</b>PBS + 1% P/S 多次洗。</li>
+        <li><b>质控：</b>DAPI 阴性、DNA 低、FN1/COL1A1/VCAN/TNC 阳性。</li>
+        <li><b>接种免疫细胞：</b>BMDM/microglia 直接种到 CDM 上，24–72 h 后检测。</li>
+      </ol>
+
+      <h3>7.4 机制干预设计</h3>
+      <table>
+        <tr><th>干预</th><th>目的</th><th>解释</th></tr>
+        <tr><td>Chondroitinase ABC</td><td>消化 CSPG</td><td>验证 CSPG 是否参与 ECM 教育 myeloid cells。</td></tr>
+        <tr><td>Hyaluronidase</td><td>消化 HA</td><td>验证 HA-rich ECM 的作用。</td></tr>
+        <tr><td>Collagenase 轻度处理</td><td>破坏胶原结构</td><td>验证 collagen/fibrotic ECM 贡献。</td></tr>
+        <tr><td>RGD peptide / integrin blocking</td><td>阻断 ECM-integrin 结合</td><td>验证 integrin-FAK 轴。</td></tr>
+        <tr><td>LOX inhibitor, BAPN</td><td>降低 ECM 交联</td><td>验证 ECM stiffness/crosslinking 作用。</td></tr>
+        <tr><td>FAK / YAP-TAZ inhibitor</td><td>阻断机械转导</td><td>验证机械免疫调控。</td></tr>
+      </table>
+
+      <div class="warn callout"><b>解释边界：</b>CDM 更适合机制拆解，但不能完全代表体内 SCI ECM。最好与组织去细胞 ECM 结果相互验证。</div>
+    </section>
+
+    <section id="materials" class="card">
+      <h2>8. 总材料清单</h2>
+      <p>下面是一个整合版准备清单，可作为采购和平台预约的基础。</p>
+      <details open><summary>8.1 样本与细胞</summary><div class="inside checklist">
+        <label><input type="checkbox">Sham 小鼠脊髓，解剖区域匹配。</label>
+        <label><input type="checkbox">SCI 7d 小鼠脊髓。</label>
+        <label><input type="checkbox">SCI 14d 小鼠脊髓。</label>
+        <label><input type="checkbox">Young SCI 与 aged SCI 样本。</label>
+        <label><input type="checkbox">Lesion core / lesion border / meningeal scar 取材方案。</label>
+        <label><input type="checkbox">BMDM 制备体系。</label>
+        <label><input type="checkbox">原代 microglia 或骨髓单核细胞，后期验证。</label>
+        <label><input type="checkbox">原代脊膜/瘢痕成纤维细胞，用于 CDM。</label>
+      </div></details>
+
+      <details><summary>8.2 去细胞化试剂</summary><div class="inside checklist">
+        <label><input type="checkbox">Tris。</label>
+        <label><input type="checkbox">EDTA。</label>
+        <label><input type="checkbox">PMSF。</label>
+        <label><input type="checkbox">100% acetone。</label>
+        <label><input type="checkbox">Sodium deoxycholate。</label>
+        <label><input type="checkbox">Benzonase nuclease。</label>
+        <label><input type="checkbox">MgCl₂。</label>
+        <label><input type="checkbox">BSA。</label>
+        <label><input type="checkbox">PBS。</label>
+        <label><input type="checkbox">Penicillin/Streptomycin。</label>
+        <label><input type="checkbox">DNeasy kit 或 DNA 定量试剂。</label>
+      </div></details>
+
+      <details><summary>8.3 ECM 检测抗体与染色</summary><div class="inside checklist">
+        <label><input type="checkbox">COL1A1 antibody。</label>
+        <label><input type="checkbox">COL3A1 antibody。</label>
+        <label><input type="checkbox">FN1 antibody。</label>
+        <label><input type="checkbox">VCAN antibody。</label>
+        <label><input type="checkbox">CSPG / CS-56 antibody。</label>
+        <label><input type="checkbox">Laminin antibody。</label>
+        <label><input type="checkbox">Collagen IV antibody。</label>
+        <label><input type="checkbox">TNC antibody。</label>
+        <label><input type="checkbox">POSTN antibody。</label>
+        <label><input type="checkbox">DAPI。</label>
+        <label><input type="checkbox">H&E。</label>
+        <label><input type="checkbox">Masson kit。</label>
+        <label><input type="checkbox">Sirius red kit，可选。</label>
+      </div></details>
+
+      <details><summary>8.4 细胞培养与回收</summary><div class="inside checklist">
+        <label><input type="checkbox">DMEM / RPMI。</label>
+        <label><input type="checkbox">FBS 或 mouse serum。</label>
+        <label><input type="checkbox">M-CSF 或 L929 conditioned medium。</label>
+        <label><input type="checkbox">96 孔板 / 48 孔板 / 低吸附板。</label>
+        <label><input type="checkbox">Live/Dead dye。</label>
+        <label><input type="checkbox">Enzyme-free dissociation buffer。</label>
+        <label><input type="checkbox">Accutase，可用于条件比较。</label>
+        <label><input type="checkbox">EDTA。</label>
+        <label><input type="checkbox">TRIzol / RNeasy Micro Kit。</label>
+        <label><input type="checkbox">流式抗体：CD45、CD11b、F4/80、CD68、CD86、MHC-II、CD206、TREM2。</label>
+      </div></details>
+
+      <details><summary>8.5 CDM 试剂</summary><div class="inside checklist">
+        <label><input type="checkbox">L-ascorbic acid 2-phosphate。</label>
+        <label><input type="checkbox">NH4OH。</label>
+        <label><input type="checkbox">Triton X-100。</label>
+        <label><input type="checkbox">DNase I。</label>
+        <label><input type="checkbox">Chondroitinase ABC，可选机制干预。</label>
+        <label><input type="checkbox">Hyaluronidase，可选机制干预。</label>
+        <label><input type="checkbox">Collagenase，可选机制干预。</label>
+        <label><input type="checkbox">RGD peptide / integrin blocking antibody。</label>
+        <label><input type="checkbox">BAPN / FAK inhibitor / YAP-TAZ inhibitor。</label>
+      </div></details>
+
+      <details><summary>8.6 平台与仪器</summary><div class="inside checklist">
+        <label><input type="checkbox">解剖显微镜。</label>
+        <label><input type="checkbox">Vibratome 或 tissue chopper。</label>
+        <label><input type="checkbox">4°C 摇床。</label>
+        <label><input type="checkbox">37°C 水浴/摇床。</label>
+        <label><input type="checkbox">生物安全柜。</label>
+        <label><input type="checkbox">CO₂ 培养箱。</label>
+        <label><input type="checkbox">冷冻切片机/石蜡切片机。</label>
+        <label><input type="checkbox">荧光显微镜/共聚焦/全片扫描仪。</label>
+        <label><input type="checkbox">Nanodrop/Qubit。</label>
+        <label><input type="checkbox">流式细胞仪。</label>
+        <label><input type="checkbox">SEM 平台。</label>
+        <label><input type="checkbox">LC-MS/MS 质谱平台，后期。</label>
+      </div></details>
+    </section>
+
+    <section id="timeline" class="card">
+      <h2>9. 推荐实验时间线</h2>
+      <p>这是第一轮“SCI 去细胞 ECM + BMDM 初筛”的建议时间线。</p>
+      <div class="step"><div class="day">Day -1</div><div>配制低渗 buffer、Benzonase buffer、PBS + P/S；预冷 acetone；准备无菌器械和样本管；安排 BMDM 细胞状态。</div></div>
+      <div class="step"><div class="day">Day 0</div><div>取 Sham/SCI 脊髓组织，标准化切取 lesion segment；制备厚片或小段；开始低渗裂解。</div></div>
+      <div class="step"><div class="day">Day 0-1</div><div>进行 acetone 脱脂、sodium deoxycholate 处理、Benzonase 降核酸。</div></div>
+      <div class="step"><div class="day">Day 1-3</div><div>PBS + P/S 充分洗涤 24–48 h；分出样本做 DAPI/DNA/H&E/ECM IF 质控。</div></div>
+      <div class="step"><div class="day">Day 3</div><div>ECM 预平衡；BMDM 低体积点种到 ECM 上；贴附 1–2 h 后轻柔补液。</div></div>
+      <div class="step"><div class="day">Day 4</div><div>24 h 取样：Live/Dead、qPCR 急性炎症响应。</div></div>
+      <div class="step"><div class="day">Day 6</div><div>72 h 取样：qPCR、流式、免疫荧光观察细胞贴附。</div></div>
+      <div class="step"><div class="day">后续</div><div>若现象稳定，再做 Masson/TWOMBLI、SEM、CDM 模型、ECM proteomics 和 RNA-seq/scRNA-seq。</div></div>
+    </section>
+
+    <section id="risk" class="card">
+      <h2>10. 风险提醒板</h2>
+      <div class="grid grid-2">
+        <div class="danger callout"><b>去细胞化风险</b><ul><li>脊髓组织碎裂。</li><li>ECM 被洗没。</li><li>髓鞘/DAMPs 残留。</li><li>detergent 残留导致免疫细胞死亡。</li></ul></div>
+        <div class="danger callout"><b>细胞培养风险</b><ul><li>ECM 漂浮。</li><li>细胞贴不上。</li><li>细胞回收困难。</li><li>酶消化影响 marker。</li><li>培养基掩盖 ECM 效应。</li></ul></div>
+        <div class="warn callout"><b>定量风险</b><ul><li>ROI 不统一。</li><li>IF 曝光不一致。</li><li>Masson 只能代表胶原。</li><li>SEM 不适合所有 CNS ECM。</li></ul></div>
+        <div class="warn callout"><b>解释风险</b><ul><li>不能把 ECM 作用和残留可溶因子混为一谈。</li><li>不能只凭一个 qPCR marker 下结论。</li><li>CDM 不能完全代表体内 ECM。</li><li>ECM 蛋白组需要足够样本量。</li></ul></div>
+      </div>
+    </section>
+
+    <section id="priority" class="card">
+      <h2>11. 推荐优先级路线</h2>
+      <div class="priority"><span class="pill p1">第一优先</span><span>SCI 组织去细胞化 + DAPI/DNA/H&E + COL1A1/FN1/VCAN/CSPG/Laminin 保留质控。</span></div>
+      <div class="priority"><span class="pill p1">第一优先</span><span>BMDM 接种到 Sham ECM vs SCI ECM，24/72 h qPCR 验证是否有表型差异。</span></div>
+      <div class="priority"><span class="pill p2">第二优先</span><span>ECM IHC score + Masson/TWOMBLI，证明不同组 ECM 本身确实不同。</span></div>
+      <div class="priority"><span class="pill p3">第三优先</span><span>流式验证 ECM-educated macrophage/microglia 表型。</span></div>
+      <div class="priority"><span class="pill p3">第三优先</span><span>CDM 模型，用 young/aged 或 sham/SCI fibroblast-derived matrix 拆机制。</span></div>
+      <div class="priority"><span class="pill p4">第四优先</span><span>SEM/SHG/AFM 等结构和力学升级。</span></div>
+      <div class="priority"><span class="pill p5">第五优先</span><span>ECM proteomics + RNA-seq/scRNA-seq，形成完整机制图谱。</span></div>
+      <div class="success callout"><b>最推荐的第一批实验：</b>Young SCI 14d ECM vs Aged SCI 14d ECM，先跑去细胞质控和 BMDM qPCR。若 aged ECM 能更强诱导 Il1b/Tnf/Il6/Spp1/Trem2/Mmp9/Ripk3/Mlkl，再进入结构分析和机制拆解。</div>
+    </section>
+
+    <section id="refs" class="card">
+      <h2>参考文献</h2>
+      <ol>
+        <li>Puttock EH, Tyler EJ, Manni M, et al. <b>Extracellular matrix educates an immunoregulatory tumor macrophage phenotype found in ovarian cancer metastasis.</b> <i>Nature Communications.</i> 2023;14:2514. doi: <b>10.1038/s41467-023-38093-5</b>.</li>
+      </ol>
+      <p class="footer">备注：本 HTML 是基于上述文章方法学进行 SCI 课题转化整理的实验规划文件，具体试剂浓度和处理时间需要先进行小规模条件优化。</p>
+    </section>
+  </main>
+</div>
+<button class="print-btn" onclick="window.print()">打印 / 保存 PDF</button>
+</body>
+</html>
